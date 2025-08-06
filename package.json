@@ -1,16 +1,17 @@
 {
-  "name": "vue3-electron-app",
+  "name": "file-upload",
   "version": "1.0.0",
   "description": "Vue3 + Electron + AntV 桌面应用",
   "main": "dist-electron/main.js",
-  "author": "Your Name",
+  "author": "liusanjin777",
   "license": "MIT",
   "keywords": [
     "vue3",
     "electron",
     "ant-design-vue",
     "typescript",
-    "desktop-app"
+    "desktop-app",
+    "file-upload"
   ],
   "scripts": {
     "dev": "vite",
@@ -26,7 +27,6 @@
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.0",
     "ant-design-vue": "^4.0.0",
-    "electron": "^27.0.0",
     "pinia": "^2.1.6",
     "vue": "^3.3.4",
     "vue-router": "^4.2.4"
@@ -41,6 +41,7 @@
     "@vue/eslint-config-typescript": "^12.0.0",
     "@vue/tsconfig": "^0.4.0",
     "concurrently": "^8.2.0",
+    "electron": "^27.0.0",
     "electron-builder": "^24.6.4",
     "eslint": "^8.47.0",
     "eslint-plugin-vue": "^9.17.0",
@@ -58,8 +59,8 @@
     "npm": ">=8.0.0"
   },
   "build": {
-    "appId": "com.example.vue3-electron-app",
-    "productName": "Vue3 Electron App",
+    "appId": "com.example.file-upload",
+    "productName": "File Upload",
     "directories": {
       "output": "release"
     },
@@ -68,10 +69,14 @@
       "dist-electron/**/*",
       "node_modules/**/*"
     ],
-    "mac": {
-      "category": "public.app-category.utilities",
-      "target": "dmg"
-    },
+    "protocols": [
+      {
+        "name": "File Upload Protocol",
+        "schemes": [
+          "fileupload"
+        ]
+      }
+    ],
     "win": {
       "target": [
         {
@@ -82,10 +87,6 @@
         }
       ]
     },
-    "linux": {
-      "target": "AppImage",
-      "category": "Utility"
-    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -95,12 +96,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/vue3-electron-app.git"
+    "url": "https://github.com/liusanjin777/file-upload.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/vue3-electron-app/issues"
+    "url": "https://github.com/liusanjin777/file-upload/issues"
   },
-  "homepage": "https://github.com/yourusername/vue3-electron-app#readme",
   "pnpm": {
     "onlyBuiltDependencies": [
       "electron"

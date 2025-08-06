@@ -6,8 +6,16 @@ declare module '*.vue' {
   export default component
 }
 
-interface Window {
-  electronAPI: {
-    platform: string
+// Electron API 类型声明
+interface ElectronAPI {
+  platform: string
+  getStartupParams: () => Promise<{ filePath?: string; uploadUrl?: string; token?: string }>
+  openFileDialog: () => Promise<string | null>
+  onStartupParams: (callback: (params: { filePath?: string; uploadUrl?: string; token?: string }) => void) => void
+}
+
+declare global {
+  interface Window {
+    electronAPI?: ElectronAPI
   }
 } 
